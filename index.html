@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة تعلم Excel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="topbar-right">
+      <button id="menuToggle" class="icon-btn" aria-label="فتح القائمة">☰</button>
+      <button id="brand" class="brand"> منصة تعلم Excel</button>
+    </div>
+
+    <div class="global-progress">
+      <div class="progress-label">
+        <span>التقدم الكلي <small id="globalCount" class="muted"></small></span>
+        <strong id="globalPercent">0%</strong>
+      </div>
+      <div class="progress-bar"><div id="globalBar" class="progress-fill"></div></div>
+    </div>
+
+    <div class="top-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="تبديل الوضع"></button>
+      <button id="resetBtn" class="btn btn-danger btn-sm">إعادة تعيين التقدم</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- القائمة الجانبية -->
+    <aside id="sidebar" class="sidebar">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث عن محاضرة أو درس..." />
+      </div>
+      <div id="lectureList"></div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="content">
+
+      <!-- الصفحة الرئيسية -->
+      <section id="homeView" class="home-view hidden">
+        <div class="card resume-card" id="resumeCard">
+          <div>
+            <small class="muted">آخر درس شاهدته</small>
+            <h2 id="resumeTitle"></h2>
+            <p id="resumeMeta" class="muted"></p>
+          </div>
+          <button id="resumeBtn" class="btn btn-primary">▶ متابعة من حيث توقفت</button>
+        </div>
+
+        <div class="card">
+          <h2>مرحبًا بك في منصة تعلم Excel 👋</h2>
+          <p>اختر محاضرة من القائمة الجانبية، أو ابدأ من أول درس. يتم حفظ تقدمك وملاحظاتك تلقائيًا على هذا المتصفح.</p>
+          <button id="startBtn" class="btn btn-ghost">ابدأ من أول درس</button>
+        </div>
+      </section>
+
+      <!-- عرض الدرس -->
+      <section id="lessonView" class="lesson-view hidden">
+        <div class="player-wrap" id="playerWrap"></div>
+
+        <div class="lesson-header">
+          <div>
+            <p class="breadcrumb" id="breadcrumb"></p>
+            <h1 id="lessonTitle"></h1>
+            <p class="meta" id="lessonMeta"></p>
+          </div>
+          <div class="lesson-actions">
+            <button id="prevBtn" class="btn btn-ghost">→ السابق</button>
+            <button id="completeBtn" class="btn btn-primary"></button>
+            <button id="nextBtn" class="btn btn-ghost">التالي ←</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>ملخص الدرس</h3>
+          <p id="lessonSummary"></p>
+        </div>
+
+        <div class="card">
+          <h3>ملفات ومراجع مساعدة</h3>
+          <ul id="lessonResources" class="resources"></ul>
+        </div>
+
+        <div class="card">
+          <div class="notes-head">
+            <h3>ملاحظاتي على الدرس</h3>
+            <span id="notesStatus" class="muted"></span>
+          </div>
+          <textarea id="notesInput" rows="6" placeholder="اكتب ملاحظاتك هنا... تُحفظ تلقائيًا"></textarea>
+          <div class="notes-actions">
+            <button id="copyNoteBtn" class="btn btn-ghost btn-sm">نسخ الملاحظة</button>
+            <button id="clearNoteBtn" class="btn btn-danger btn-sm">مسح الملاحظة</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="lectures-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
