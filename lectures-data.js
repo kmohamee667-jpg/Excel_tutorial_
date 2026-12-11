@@ -55,5 +55,22 @@ const LECTURES = [
         ]
       }
     ]
+  },
+  {
+    id: "lec3",
+    title: "Excel Formulas | بداية الشغل في المعادلات",
+    description: "هنبدأ بقى في شغل المعادلات عملياً داخل المشروع خطوة بخطوة ونطبقها على بيانات الشيت",
+    lessons: [
+      {
+        id: "l3-1",
+        title: "حساب توتال الدرجات",
+        duration: "00:00",
+        summary: "هنتعلم إزاي نحسب مجموع وتوتال الدرجات بدقة باستخدام المعادلات المناسبة في Excel",
+        video: "https://youtu.be/TlAhLIQ1JiM",
+        resources: [
+          { title: "دالة SUM في Excel من مايكروسوفت", url: "https://support.microsoft.com/excel" }
+        ]
+      }
+    ]
   }
 ];
